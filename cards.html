@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15110e">
+  <title>Каталог карт — Манчкин</title>
+  <link rel="stylesheet" href="styles.css?v=card-catalog">
+  <link rel="stylesheet" href="cards.css?v=card-catalog">
+  <script defer src="cards-data.js?v=card-catalog"></script>
+  <script defer src="cards.js?v=card-catalog"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand catalog-home" href="index.html">Манчкин</a>
+      <a class="button button-outline" href="index.html">К счётчику</a>
+    </div>
+  </header>
+
+  <main class="shell catalog">
+    <header class="catalog-header">
+      <div>
+        <h1>Каталог карт</h1>
+        <p>Найди карту или запиши свою. Каталог хранится в браузере.</p>
+      </div>
+      <button class="button button-primary" id="new-card" type="button">Добавить карту</button>
+    </header>
+
+    <details class="catalog-panel catalog-sources">
+      <summary>Официальные списки и правила</summary>
+      <ul>
+        <li>Классика · <a href="https://munchkin.game/products/games/munchkin/" target="_blank" rel="noopener">Список карт (EN)</a> · <a href="https://hobbygames.ru/manchkin/rules" target="_blank" rel="noopener">Правила (RU)</a></li>
+        <li>Вторая редакция · <a href="https://munchkin.game/products/games/munchkin-second-edition/" target="_blank" rel="noopener">Список карт (EN)</a> · <a href="https://hobbygames.ru/manchkin-vtoraja-redakcija/rules" target="_blank" rel="noopener">Правила (RU)</a></li>
+        <li>Дополнения · <a href="https://munchkin.game/products/games/munchkin/munchkin-2-unnatural-axe/" target="_blank" rel="noopener">Дикий Топор (EN)</a> · <a href="https://hobbygames.ru/dlja-manchkin" target="_blank" rel="noopener">Каталог Hobby Games (RU)</a></li>
+        <li>Разъяснения · <a href="https://hobbygames.ru/chastie-voprosi-po-manchkin" target="_blank" rel="noopener">FAQ Hobby Games</a> · <a href="https://munchkin.game/gameplay/faq/" target="_blank" rel="noopener">FAQ Steve Jackson Games</a></li>
+      </ul>
+    </details>
+
+    <section aria-label="Поиск по каталогу">
+      <div class="catalog-filters">
+        <label class="field">Поиск
+          <input type="search" id="card-search" placeholder="Например, лампа или Magic Lamp">
+        </label>
+        <label class="field">Издание
+          <select id="edition-filter"></select>
+        </label>
+        <label class="field">Колода
+          <select id="deck-filter">
+            <option value="">Все колоды</option>
+            <option>Двери</option><option>Сокровища</option><option>Подземелья</option><option>Другая</option>
+          </select>
+        </label>
+      </div>
+      <p class="catalog-result" id="card-count" role="status"></p>
+      <div class="catalog-grid" id="card-list"></div>
+    </section>
+
+    <section class="catalog-transfer" aria-label="Файлы каталога">
+      <label class="button button-outline import-button">Импорт JSON<input type="file" id="import-cards" accept="application/json,.json"></label>
+      <button class="button button-outline" id="export-cards" type="button">Скачать JSON</button>
+      <p>При импорте записи с совпадающими ID обновляются.</p>
+      <p id="catalog-status" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="card-dialog" aria-labelledby="card-dialog-title">
+    <form id="card-form">
+      <div class="dialog-head">
+        <h2 id="card-dialog-title">Запись карты</h2>
+      </div>
+      <div class="fields">
+        <label class="field">Название <input name="title" maxlength="160" required></label>
+        <label class="field">Английское название <input name="original" maxlength="160"></label>
+        <label class="field">Издание <input name="edition" list="known-editions" maxlength="120" required></label>
+        <label class="field">Колода
+          <select name="deck" required>
+            <option>Двери</option><option>Сокровища</option><option>Подземелья</option><option>Другая</option>
+          </select>
+        </label>
+        <label class="field">Тип <input name="type" maxlength="120" placeholder="Например, шмотка"></label>
+        <label class="field">Источник <input name="source" type="url" maxlength="500" placeholder="https://"></label>
+      </div>
+      <datalist id="known-editions"></datalist>
+      <div class="catalog-description-fields">
+        <label class="field">Описание и эффект <textarea name="description" rows="3" maxlength="2400" required></textarea></label>
+        <label class="field">Когда и при каких условиях играть <textarea name="timing" rows="2" maxlength="800"></textarea></label>
+        <label class="field">Штраф, награда или особенности <textarea name="outcome" rows="2" maxlength="800"></textarea></label>
+        <label class="field">Заметки к партии <textarea name="notes" rows="2" maxlength="1600"></textarea></label>
+      </div>
+      <div class="fields card-numbers">
+        <label class="field">Бонус к силе <input name="bonus" type="number" step="1"></label>
+        <label class="field">Уровень монстра <input name="monsterLevel" type="number" min="0" step="1"></label>
+        <label class="field">Награда уровней <input name="levelReward" type="number" min="0" step="1"></label>
+        <label class="field">Награда сокровищ <input name="treasureReward" type="number" min="0" step="1"></label>
+        <label class="field">Цена в золотых <input name="gold" type="number" min="0" step="1"></label>
+      </div>
+      <p class="dialog-note" id="card-form-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="button button-outline" id="cancel-card" type="button">Отмена</button>
+        <button class="button button-primary" type="submit">Сохранить карту</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

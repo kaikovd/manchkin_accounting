@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15110e">
+  <meta name="description" content="Счётчик уровней и боевой силы для партии в Манчкин.">
+  <title>Манчкин — счётчик партии</title>
+  <link rel="stylesheet" href="styles.css?v=voice-transcript">
+  <link rel="preload" as="image" href="assets/victory-dragon.webp" fetchpriority="low">
+  <script defer src="app.js?v=voice-gear"></script>
+  <script defer src="voice.js?v=voice-transcript"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" data-icon="swords"></span>
+        <span>Манчкин</span>
+      </div>
+      <nav aria-label="Управление партией">
+        <button class="button button-quiet" data-action="settings"><span data-icon="settings"></span> <span>Настройки</span></button>
+        <button class="button button-outline" data-action="reset"><span data-icon="restart"></span> <span>Обнулить игру</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Счётчик партии</p>
+        <h1 id="page-title">Манчкин</h1>
+        <p class="hero-description">Уровни, шмотки и боевая сила.</p>
+        <a class="button button-outline catalog-link" href="cards.html">Каталог карт</a>
+      </div>
+    </section>
+
+    <details class="voice-panel" id="voice-panel">
+      <summary>Голосовой помощник <span id="voice-indicator">Выключен</span></summary>
+      <div class="voice-controls">
+        <button class="button button-primary" type="button" id="voice-toggle">Включить микрофон</button>
+        <p>Скажи <strong>«Манчкин, добавь Владу уровень»</strong> или <strong>«Манчкин, добавь Владу шмотку меч плюс три»</strong>.</p>
+      </div>
+      <section class="voice-transcript" aria-labelledby="voice-transcript-heading">
+        <h3 id="voice-transcript-heading">Что слышит судья</h3>
+        <div class="voice-transcript-row">
+          <span>Сейчас</span>
+          <p id="voice-preview">Включи микрофон, чтобы видеть слова.</p>
+        </div>
+        <div class="voice-transcript-row">
+          <span>Последняя фраза</span>
+          <p id="voice-final">—</p>
+          <span id="voice-detection" class="voice-detection" hidden></span>
+        </div>
+        <p id="voice-status" role="status"></p>
+      </section>
+      <details class="voice-options">
+        <summary>OpenRouter для сложных команд</summary>
+        <p>После слова «Манчкин» сюда отправляется только текст команды, которую помощник не разобрал, и список имён игроков.</p>
+        <form id="voice-key-form">
+          <label class="field">Ключ OpenRouter
+            <input id="voice-key" type="password" maxlength="240" autocomplete="off" spellcheck="false">
+          </label>
+          <button type="submit" class="button button-outline" id="voice-key-button">Подключить</button>
+        </form>
+        <p id="voice-key-status" role="status">Ключ действует до перезагрузки вкладки.</p>
+      </details>
+      <p class="voice-privacy">В зависимости от браузера распознавание речи может использовать его облачный сервис.</p>
+    </details>
+
+    <section class="roster" aria-labelledby="roster-title">
+      <header class="roster-header">
+        <div>
+          <h2 id="roster-title">Игроки</h2>
+          <p class="roster-meta"><span id="player-count"></span><span class="separator" aria-hidden="true">·</span><span id="level-goal"></span></p>
+        </div>
+        <button class="button button-primary" data-action="add"><span data-icon="plus"></span><span>Добавить <span class="add-word">игрока</span></span></button>
+      </header>
+
+      <div class="player-grid" id="players"></div>
+    </section>
+
+    <footer class="footer">
+      <span><span data-icon="shield"></span> <span id="save-status">Партия сохраняется в этом браузере</span></span>
+      <span>Боевая сила = уровень + бонусы</span>
+    </footer>
+  </main>
+
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <template id="victory-scene">
+    <div class="victory-scene">
+      <div class="victory-smoke"></div>
+      <div class="victory-signature"></div>
+      <div class="victory-dragon">
+        <img alt="">
+        <i class="victory-muzzle"></i>
+      </div>
+      <canvas class="victory-flame"></canvas>
+      <div class="victory-particles"></div>
+      <div class="victory-banner">
+        <span data-icon="crown"></span>
+        <strong></strong>
+        <span class="victory-player"></span>
+      </div>
+    </div>
+  </template>
+  <p id="celebration-status" class="visually-hidden" role="status"></p>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button class="icon-button" data-action="close" aria-label="Закрыть"><span data-icon="close"></span></button>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
